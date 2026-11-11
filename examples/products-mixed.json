@@ -1,0 +1,41 @@
+[
+  {
+    "id": "light-in-the-attic",
+    "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+    "title_selector": ".product_main h1",
+    "price_selector": ".product_main .price_color",
+    "currency": "GBP",
+    "price_format": {
+      "prefix": "£",
+      "suffix": "",
+      "decimal_separator": ".",
+      "thousands_separator": ","
+    }
+  },
+  {
+    "id": "chocolate-box",
+    "url": "https://web-scraping.dev/product/1",
+    "title_selector": ".product-card .product-title",
+    "price_selector": ".product-card .product-price",
+    "currency": "USD",
+    "price_format": {
+      "prefix": "$",
+      "suffix": "",
+      "decimal_separator": ".",
+      "thousands_separator": ","
+    }
+  },
+  {
+    "id": "tipping-the-velvet",
+    "url": "https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html",
+    "title_selector": ".product_main h1",
+    "price_selector": ".product_main .price_color",
+    "currency": "GBP",
+    "price_format": {
+      "prefix": "£",
+      "suffix": "",
+      "decimal_separator": ".",
+      "thousands_separator": ","
+    }
+  }
+]
