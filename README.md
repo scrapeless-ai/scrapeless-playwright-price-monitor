@@ -6,13 +6,9 @@
 
 Monitor configurable product pages with Python, Playwright and Scrapeless Agent Browser; save price snapshots, comparison reports and page screenshots. The included demo starts with three products.
 
-**[$5 free credits · No credit card required → Sign up](https://app.scrapeless.com/passport/login?utm_source=github&utm_medium=referral&utm_campaign=scrapeless-playwright-price-monitor&utm_content=repository-readme)**
-
 <p align="center">
-  <a href="https://app.scrapeless.com/passport/login?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scrapeless-playwright-price-monitor&amp;utm_content=repository-readme"><img src="assets/start-free.png" alt="Get started with Scrapeless" width="161" height="28" /></a>
   <a href="https://www.scrapeless.com/en/blog?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scrapeless-playwright-price-monitor&amp;utm_content=repository-readme"><img src="assets/blog.png" alt="Read Scrapeless guides" width="168" height="28" /></a>
   <a href="https://x.com/Scrapelessteam?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scrapeless-playwright-price-monitor&amp;utm_content=repository-readme"><img src="assets/x.png" alt="Follow Scrapeless on X" width="140" height="28" /></a>
-  <a href="https://www.linkedin.com/company/scrapeless/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scrapeless-playwright-price-monitor&amp;utm_content=repository-readme"><img src="assets/linkedin.png" alt="Follow Scrapeless on LinkedIn" width="190" height="28" /></a>
 </p>
 
 - **Connection guide:** [Playwright and Agent Browser](https://docs.scrapeless.com/en/docs/browser-crawl/agent-browser/playwright/?utm_source=github&utm_medium=referral&utm_campaign=scrapeless-playwright-price-monitor&utm_content=repository-readme)
@@ -40,16 +36,27 @@ SCRAPELESS_API_KEY=YOUR_SCRAPELESS_API_KEY
 
 An existing `SCRAPELESS_API_KEY` environment variable takes precedence over `.env`. Keep the real key private. You do not need `playwright install` for the cloud collection route: Chromium runs in Agent Browser.
 
-Run the first collection, then run it again when you want a second observation:
+Run the first collection to establish a baseline.
 
 ```bash
 python price_monitor.py
+```
+
+Once the collection finishes successfully, open its report in your browser.
+
+```bash
+python view_report.py
+```
+
+With a fresh output directory, the default configuration produces three `baseline` rows. Previous prices and deltas are blank. Use the screenshot links to check each product and its current price. The report also links to the JSON snapshot and CSV comparison.
+
+When you want a second observation, run the collector again with the same configuration and output directory.
+
+```bash
 python price_monitor.py
 ```
 
-Each invocation opens one cloud session and visits the configured product pages sequentially (1 to 10 products). It makes no automatic retries. This is on-demand monitoring; no schedule is installed.
-
-The command prints the new report path. Run `python view_report.py` to open the last complete `report.html` in a browser. The viewer makes no service request and does not imply that a failed collection succeeded. The report contains a three-row comparison and links to the saved JSON, CSV and screenshots. `output/latest.json` identifies the most recent complete run. The first run has `baseline` rows and blank previous prices/deltas. The second compares against the first complete run.
+Open the report again to see the comparison with the first run. Each collection starts one cloud session and visits the configured pages sequentially (1 to 10 products). Runs start on demand and use no automatic retries. The collector prints the report path, and `output/latest.json` identifies the most recent complete run. The report viewer opens that saved run without making a service request.
 
 ```text
 output/
